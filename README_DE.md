@@ -2,9 +2,39 @@
 
 Zeichnet Fahrstufe, Geschwindigkeit, Leistung, Temperatur und Akkustand des VMAX VX2 Pro per
 Bluetooth LE live als Kurven auf und schreibt sie als CSV nach `Downloads/VMax VX2 Pro/`.
-Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
+Ab Android 12 (minSdk 31).
+
+Programmiert mit Hilfe von Claude Sonnet 5.5
 
 <img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/a7f31a93-6de5-4098-8af5-7fa538aea281" />
+
+## Kompatibilität:
+* Getestet auf meinem VMAX VX2 Pro, ich gehe davon aus, dass die App mit allen VX Varianten läuft, die den Zydtech/Hobbywing Controller haben.
+* Die App läuft wahrscheinlich **nicht** auf neueren Modellen wie z.B. dem New VX2 HUB, New VX2 Gear, da diese einen V-Core Controller haben.
+> **Hinweis:**Vor dem 1. Verbinden unten **Konfiguration** beachten
+
+## Installation der APK auf dem Smartphone (ab Android 12)
+1. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
+2. Tippe auf die heruntergeladene Datei in der Download-Benachrichtigung des Browsers oder in der App **Eigene Dateien / Downloads**.
+3. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
+4. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
+
+## Konfiguration: `Downloads/VMax VX2 Pro/config.ini`
+**Beim Ersten Start muss die Controlleradresse des e-Scooters eingestellt werden:**
+1. Schalte den e-Scooter ein, öffne die original VMAX App und klicke ggf auf "ReScan". Es erscheint eine Kennung, beginnend mit z.B. "HW..." und darunter eine 12-stellige Adresse.
+2. Notiere die beiden Zeilen, schliesse die VMAX App und öffne die VMAXLive App. 
+3. Gehe zu den Einstellungen und trage bei "Bluetooth Name" die Kennung ein und bei "Bluetooth Adresse" die 12-Stellige Adresse.
+4. Demo Modus ausschalten
+5. Unten "Speichern und neu verbinden"<br>
+Die `config.ini` wird beim ersten Start mit den Standardwerten angelegt<br>
+Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
+liest und schreibt diese Datei.
+
+## Sprache / Language
+Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/res/values/strings.xml` (EN) und
+`values-de/strings.xml` (DE). Die Sprache waehlst du unter "Einstellungen" (Knoepfe System / Deutsch / English; wirkt sofort) oder in
+`config.ini` mit `language=auto|de|en` (auto = Systemsprache des Handys). Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter
+`strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
 
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
@@ -22,11 +52,8 @@ Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
 * Ausschnitt-Balken unter den Kurven: Griffe ziehen = Grenzen links/rechts, Balken ziehen = gezoomten Ausschnitt entlang der Zeitachse verschieben.
 * Reiter "Datei": beliebige gespeicherte Mess-CSV ansehen. Reiter "Einstellungen": Werte bearbeiten.
 
-## Sprache / Language
-Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/res/values/strings.xml` (EN) und
-`values-de/strings.xml` (DE). Die Sprache waehlst du unter "Einstellungen" (Knoepfe System / Deutsch / English; wirkt sofort) oder in
-`config.ini` mit `language=auto|de|en` (auto = Systemsprache des Handys). Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter
-`strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
+## Testen ohne Scooter
+"Demo Modus" in "Einstellungen"): simulierte Werte, nach "Starten".
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Datum>_<Zeit>.csv`)
 UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss,d = mit Zehntelsekunde) ; `SPEED` ;
@@ -34,19 +61,6 @@ UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss
 * Deutsch:  Spaltentrenner `;`  Dezimaltrenner `,`  ETIME `01:23,5`
 * Englisch: Spaltentrenner `,`  Dezimaltrenner `.`  ETIME `01:23.5`
 Beim Einlesen (Dateiansicht, letzte Aufzeichnung) werden beide Formate automatisch erkannt.
-
-## Konfiguration: `Downloads/VMax VX2 Pro/config.ini`
-Wird beim ersten Start mit den Standardwerten angelegt (Format `schluessel=wert`, `#` = Kommentar):
-device_name, device_mac, max_graph_minutes, sample_interval_ms, poll_interval_ms, raw_log, demo_mode,
-csv_folder, poll_hex, language, speed_max_kmh, power_max_w, temp_min_c, temp_max_c.
-Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
-liest und schreibt diese Datei.
-
-## Installation der APK auf dem Smartphone (ab Android 12)
-1. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
-2. Tippe auf die heruntergeladene Datei in der Download-Benachrichtigung des Browsers oder in der App **Eigene Dateien / Downloads**.
-3. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
-4. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
 
 ## Bauen
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
@@ -59,9 +73,6 @@ auf `0000f1f1`, danach alle ~0,5 s `A5 02 FD 5A` (`poll_hex` in config.ini). Der
 25-Byte-Pakete (`AB ..`, CRC16-MODBUS). Gelesen werden Fahrstufe, Akku %, Geschwindigkeit, Spannung x Strom (= Leistung)
 und Temperatur. Es werden keine Konfigurationsbefehle gesendet. Details siehe Kommentar in der Datei.
 Offen: Bedeutung von Paket 2 und von Byte 15/22; die Fahrstufe wurde nur mit den Rohwerten 0 und 2 beobachtet.
-
-## Testen ohne Scooter
-`demo_mode=true` in config.ini (oder Schalter in "Einstellungen"): simulierte Werte, nach "Starten".
 
 ## Haftungsausschluss (Disclaimer)
 - **Inoffizielles Projekt:** Dies ist ein unabhängiges, privates Hobbyprojekt und steht in keiner Verbindung zur VMAX Mobility GmbH oder deren Tochtergesellschaften und wird von diesen weder unterstützt noch autorisiert. „VMAX“ und „VX2 Pro“ sind Marken der jeweiligen Rechteinhaber.
