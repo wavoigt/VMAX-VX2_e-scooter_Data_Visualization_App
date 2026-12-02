@@ -3,6 +3,8 @@
 Records riding mode, speed, power, temperature, and battery level of the VMAX VX2 Pro live as graphs via Bluetooth LE and exports them as CSV files to `Downloads/VMax VX2 Pro/`.
 Requires Android 12 or higher (`minSdk 31`), Kotlin + Jetpack Compose.
 
+<img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/74403184-7b10-4380-b63d-9f2273446a81" />
+
 ## Usage
 - The app starts **offline** (no Bluetooth connection, no permission prompt). On startup, only `config.ini` and the most recently recorded CSV (if available) are loaded and displayed.
 - **Start** requests Bluetooth permission if needed, reloads `config.ini`, resets the display to 0, and scans for the scooter. **Stop** turns Bluetooth off again (offline).
@@ -25,7 +27,12 @@ When reading files (File tab, last recording), both formats are detected automat
 Created on first launch with default values (format `key=value`, `#` = comment):
 `device_name`, `device_mac`, `max_graph_minutes`, `sample_interval_ms`, `poll_interval_ms`, `raw_log`, `demo_mode`, `csv_folder`, `poll_hex`, `language`, `speed_max_kmh`, `power_max_w`, `temp_min_c`, `temp_max_c`.
 
-Loaded on every app launch and every click on **Start**; the **Settings** screen reads and writes this file. The safest way to edit it is with a text editor directly on the phone (`Files` app > `Download` > `VMax VX2 Pro`). If the file was replaced from a PC, the app may no longer be able to read it due to Android storage restrictions; in that case, tap **Load from file** in **Settings**.
+## Installing the APK on Android (12+)
+1. **Uninstall any older version** of **VMAX Live** first to avoid signature conflicts, and **delete the existing `config.ini`** in `Downloads/VMax VX2 Pro/` so it gets recreated cleanly on first launch (your recorded CSV files will remain untouched).
+2. Open the **Releases** page of this repository on your smartphone and download the `.apk` file.
+3. Open the downloaded file via your browser's download notification or the **Files / Downloads** app.
+4. If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
+5. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
 
 ## Building
 1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).
@@ -33,8 +40,13 @@ Loaded on every app launch and every click on **Start**; the **Settings** screen
 3. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
 
 ## Protocol / Parser (`ScooterProtocol.kt`)
-Reverse-engineered from the original app log (`net.vmaxglobal.vmax`, Zydtech library) and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
+Reverse-engineered from the original app log (`net.vmaxglobal.vmax`, Zydtech library) and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage Ã— current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
 Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
 
 ## Testing Without a Scooter
 Set `demo_mode=true` in `config.ini` (or toggle it in **Settings**) for simulated values after pressing **Start**.
+
+## Disclaimer
+- **Unofficial Project:** This is an independent, private hobby project and is not affiliated with, endorsed by, or officially supported by VMAX Mobility GmbH or any of its subsidiaries. "VMAX" and "VX2 Pro" are trademarks of their respective owners.
+- **Use at Your Own Risk:** This software is provided "as is", without warranty of any kind. The author assumes no liability for any damage to hardware, software, or data resulting from the use of this app.
+- **Road Safety:** Do not operate or look at your smartphone while riding. Always obey local traffic laws and keep your full attention on the road.

@@ -4,6 +4,8 @@ Zeichnet Fahrstufe, Geschwindigkeit, Leistung, Temperatur und Akkustand des VMAX
 Bluetooth LE live als Kurven auf und schreibt sie als CSV nach `Downloads/VMax VX2 Pro/`.
 Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
 
+<img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/a7f31a93-6de5-4098-8af5-7fa538aea281" />
+
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
   Beim Start werden nur `config.ini` und die zuletzt aufgezeichnete CSV (falls vorhanden) geladen und angezeigt.
@@ -43,6 +45,13 @@ liest und schreibt diese Datei. Am sichersten bearbeitest du sie mit einem Texte
 (Dateien-App > Download > VMax VX2 Pro). Wurde die Datei am PC ersetzt, kann die App sie ggf. nicht mehr
 lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehlen.
 
+## Installation der APK auf dem Smartphone (ab Android 12)
+1. **Deinstalliere vorher eine eventuell vorhandene ältere Version** von **VMAX Live**, um Signaturkonflikte zu vermeiden, und **lösche die vorhandene `config.ini`** unter `Downloads/VMax VX2 Pro/`, damit sie beim ersten Start sauber neu angelegt wird (deine aufgezeichneten CSV-Dateien bleiben dabei erhalten).
+2. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
+3. Tippe auf die heruntergeladene Datei in der Download-Benachrichtigung des Browsers oder in der App **Eigene Dateien / Downloads**.
+4. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
+5. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
+
 ## Bauen
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
 2. USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
@@ -58,3 +67,8 @@ Offen: Bedeutung von Paket 2 und von Byte 15/22; die Fahrstufe wurde nur mit den
 
 ## Testen ohne Scooter
 `demo_mode=true` in config.ini (oder Schalter in "Einstellungen"): simulierte Werte, nach "Starten".
+
+## Haftungsausschluss (Disclaimer)
+- **Inoffizielles Projekt:** Dies ist ein unabhängiges, privates Hobbyprojekt und steht in keiner Verbindung zur VMAX Mobility GmbH oder deren Tochtergesellschaften und wird von diesen weder unterstützt noch autorisiert. „VMAX“ und „VX2 Pro“ sind Marken der jeweiligen Rechteinhaber.
+- **Nutzung auf eigene Gefahr:** Die Software wird „wie besehen“ und ohne jegliche Gewährleistung bereitgestellt. Der Autor übernimmt keine Haftung für Schäden an Hard- oder Software sowie für Datenverluste, die aus der Nutzung dieser App entstehen.
+- **Verkehrssicherheit:** Bediene oder betrachte dein Smartphone nicht während der Fahrt. Beachte stets die geltenden Verkehrsregeln und richte deine volle Aufmerksamkeit auf den Straßenverkehr.
