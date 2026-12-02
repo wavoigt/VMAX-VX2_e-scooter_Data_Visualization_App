@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VMAX Live</string>
+
+    <!-- Notification -->
+    <string name="notif_channel">VMAX connection</string>
+    <string name="notif_text">Recording data</string>
+
+    <!-- Tabs -->
+    <string name="tab_live">Live</string>
+    <string name="tab_file">File</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status chip and buttons -->
+    <string name="status_pause">PAUSE</string>
+    <string name="status_offline">OFFLINE</string>
+    <string name="status_searching">SEARCHING SCOOTER</string>
+    <string name="status_connecting">CONNECTING …</string>
+    <string name="status_live">LIVE</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Resume</string>
+    <string name="btn_stop">Stop</string>
+
+    <!-- Info lines -->
+    <string name="info_file">File: Downloads/%1$s</string>
+    <string name="info_no_values">Connected, but no measurement values yet.</string>
+    <string name="info_offline">Offline – Bluetooth is off. Tap “Start” to search for the scooter and connect.</string>
+    <string name="info_paused_disconnected">Paused – connection lost. “Resume” reconnects and continues in the same chart and CSV.</string>
+    <string name="info_connection_lost">Connection lost – reconnecting. The recording continues in the same chart and CSV.</string>
+    <string name="info_scanning">Switch on the scooter; the connection is established automatically.</string>
+    <string name="range_label">Section: %1$s – %2$s min</string>
+
+    <!-- Chart titles -->
+    <string name="chart_speed">SPEED · km/h</string>
+    <string name="chart_power">POWER · W</string>
+    <string name="chart_temp">TEMPERATURE CONTROLLER · °C</string>
+    <string name="chart_battery" formatted="false">BATTERY (SOC) · %</string>
+    <string name="chart_gear">GEAR</string>
+
+    <!-- Messages -->
+    <string name="msg_last_loaded">Last recording loaded (offline).</string>
+    <string name="msg_demo">Demo mode (no Bluetooth connection)</string>
+    <string name="msg_csv_failed">CSV file could not be created</string>
+    <string name="msg_reconnecting">Reconnecting – the recording continues automatically afterwards.</string>
+    <string name="ble_scan_failed">Scan failed (%1$d)</string>
+    <string name="ble_off">Bluetooth is turned off</string>
+    <string name="ble_no_target">Neither a name nor a valid address is set (Settings)</string>
+
+    <!-- Configuration file -->
+    <string name="cfg_applied">%1$d settings applied.</string>
+    <string name="cfg_applied_bad">%1$d applied, not recognized: %2$s</string>
+    <string name="cfg_file_unreadable">config.ini could not be read.</string>
+    <string name="cfg_file_warn">config.ini: %1$s</string>
+    <string name="cfg_comment_1"># VMAX Live - settings (key=value, lines starting with # are ignored)</string>
+    <string name="cfg_comment_2"># File: Downloads/%1$s/config.ini - read at app start and when tapping Start</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="lang_title">Language</string>
+    <string name="lang_auto">System</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_en">English</string>
+    <string name="set_name">Bluetooth name</string>
+    <string name="set_mac">Bluetooth address</string>
+    <string name="set_max_graph">Max. graph time (minutes, 1–180)</string>
+    <string name="set_interval">Sampling interval (ms, 100–5000)</string>
+    <string name="set_scales">Chart scales</string>
+    <string name="set_speed_max">Speed max (km/h)</string>
+    <string name="set_power_max">Power max (W)</string>
+    <string name="set_temp_min">Temperature min (°C)</string>
+    <string name="set_temp_max">Temperature max (°C)</string>
+    <string name="set_raw_log">Also write raw data file</string>
+    <string name="set_demo">Demo mode (simulated values)</string>
+    <string name="btn_save">Save and reconnect</string>
+    <string name="btn_export">Save as file</string>
+    <string name="btn_import">Load from file</string>
+    <string name="export_filename">VMAX_settings.txt</string>
+    <string name="msg_exported">Settings file saved.</string>
+    <string name="msg_export_failed">Saving failed.</string>
+    <string name="msg_read_failed">File could not be read.</string>
+    <string name="msg_saved">Saved. The connection is restarted with the new settings.</string>
+
+    <!-- File viewer -->
+    <string name="viewer_title">Saved measurement</string>
+    <string name="btn_open_csv">Open CSV file</string>
+    <string name="viewer_loading">Loading …</string>
+    <string name="viewer_hint">Choose a file “VMAX_VX2_Pro_….csv” from the folder Downloads/VMax VX2 Pro.</string>
+    <string name="viewer_summary">%1$s · %2$d samples · %3$s min</string>
+    <string name="viewer_default_name">File</string>
+    <string name="csv_err_empty">The file is empty.</string>
+    <string name="csv_err_format">This is not a measurement CSV from this app (columns ETIME, SPEED, POWER, GEAR, TEMP, BATT are missing).</string>
+    <string name="csv_err_no_rows">No measurement rows found.</string>
+</resources>

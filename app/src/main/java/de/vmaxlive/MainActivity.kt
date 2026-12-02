@@ -1,0 +1,159 @@
+package de.vmaxlive
+
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme()) { App() }
+        }
+    }
+}
+
+private enum class Screen(@StringRes val labelRes: Int) {
+    LIVE(R.string.tab_live), FILE(R.string.tab_file), SETTINGS(R.string.tab_settings)
+}
+
+private fun requiredPermissions(): Array<String> {
+    val list = mutableListOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+    if (Build.VERSION.SDK_INT >= 33) list += Manifest.permission.POST_NOTIFICATIONS
+    return list.toTypedArray()
+}
+
+private fun btGranted(ctx: Context): Boolean =
+    listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT).all {
+        ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED
+    }
+
+private fun startScooterService(ctx: Context) {
+    ContextCompat.startForegroundService(ctx, Intent(ctx, ScooterService::class.java))
+}
+
+private fun sendServiceAction(ctx: Context, action: String) {
+    ContextCompat.startForegroundService(ctx, Intent(ctx, ScooterService::class.java).setAction(action))
+}
+
+private fun stopScooterService(ctx: Context) {
+    ctx.stopService(Intent(ctx, ScooterService::class.java))
+}
+
+@Composable
+private fun App() {
+    val ctx = LocalContext.current
+    val state by SessionRepository.state.collectAsState()
+    var granted by remember { mutableStateOf(btGranted(ctx)) }
+    var screenIdx by rememberSaveable { mutableStateOf(0) }   // bleibt nach Sprachwechsel (Neustart der Activity) erhalten
+    val screen = Screen.entries[screenIdx]
+
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        granted = btGranted(ctx)
+        if (granted) startScooterService(ctx)
+    }
+    // App startet OFFLINE: keine Bluetooth-Verbindung und keine Berechtigungsabfrage vor dem Klick auf "Starten".
+    // Beim Start werden nur die Konfigurationsdatei und die zuletzt aufgezeichnete CSV (falls vorhanden) geladen.
+    LaunchedEffect(Unit) {
+        val st = SessionRepository.state.value
+        if (st.link != Link.IDLE || st.sessionId != 0 || st.samples.isNotEmpty()) return@LaunchedEffect
+        val langBefore = AppConfig.language
+        val (cfgMsg, last) = withContext(Dispatchers.IO) { ConfigFile.load(ctx) to LastRecording.load(ctx) }
+        SessionRepository.update { s ->
+            if (s.link != Link.IDLE || s.sessionId != 0) s
+            else s.copy(
+                samples = last?.samples ?: emptyList(),
+                csvName = last?.name,
+                message = listOfNotNull(
+                    if (last != null) ctx.getString(R.string.msg_last_loaded) else null,
+                    cfgMsg.ifBlank { null },
+                ).joinToString(" "),
+                cfgRev = s.cfgRev + 1,
+            )
+        }
+        // config.ini kann eine andere Sprache vorgeben: Activity neu starten
+        if (AppConfig.language != langBefore) ctx.findActivity()?.recreate()
+    }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(BgColor)
+            .statusBarsPadding()
+            .navigationBarsPadding(),
+    ) {
+        Row(Modifier.fillMaxWidth()) {
+            for (s in Screen.entries) {
+                TextButton(onClick = { screenIdx = s.ordinal }, modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(s.labelRes),
+                        color = if (screen == s) Teal else MutedColor,
+                        fontWeight = if (screen == s) FontWeight.Bold else FontWeight.Normal,
+                    )
+                }
+            }
+        }
+        Box(Modifier.weight(1f)) {
+            when (screen) {
+                Screen.LIVE -> DashboardScreen(
+                    state = state,
+                    onStart = { if (granted) startScooterService(ctx) else launcher.launch(requiredPermissions()) },
+                    onStop = { stopScooterService(ctx) },
+                    onTogglePause = {
+                        sendServiceAction(ctx, if (state.paused) ScooterService.ACTION_RESUME else ScooterService.ACTION_PAUSE)
+                    },
+                )
+                Screen.FILE -> FileViewerScreen()
+                Screen.SETTINGS -> SettingsScreen(onApplied = {
+                    // Nur wenn gerade verbunden/aktiv: Dienst mit den neuen Einstellungen neu starten (offline bleibt offline).
+                    SessionRepository.update { it.copy(cfgRev = it.cfgRev + 1) }
+                    if (state.link != Link.IDLE) {
+                        stopScooterService(ctx)
+                        if (granted) startScooterService(ctx)
+                    }
+                })
+            }
+        }
+    }
+}
