@@ -3,6 +3,8 @@
 Records riding mode, speed, power, temperature, and battery level of the VMAX VX2 Pro live as graphs via Bluetooth LE and exports them as CSV files to `Downloads/VMax VX2 Pro/`.
 Requires Android 12 or higher (`minSdk 31`), Kotlin + Jetpack Compose.
 
+<img width="200" height="450" alt="VMAX Live Screenshot" src="https://github.com/user-attachments/assets/4b787792-24cd-4d57-9e6b-ee2e8a393560" />
+
 ## Usage
 - The app starts **offline** (no Bluetooth connection, no permission prompt). On startup, only `config.ini` and the most recently recorded CSV (if available) are loaded and displayed.
 - **Start** requests Bluetooth permission if needed, reloads `config.ini`, resets the display to 0, and scans for the scooter. **Stop** turns Bluetooth off again (offline).
