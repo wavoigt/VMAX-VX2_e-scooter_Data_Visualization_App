@@ -4,7 +4,7 @@ Zeichnet Fahrstufe, Geschwindigkeit, Leistung, Temperatur und Akkustand des VMAX
 Bluetooth LE live als Kurven auf und schreibt sie als CSV nach `Downloads/VMax VX2 Pro/`.
 Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
 
-<img width="200" height="450" alt="VMAX Live Screenshot" src="https://github.com/user-attachments/assets/52947df1-2f4b-47c2-9589-4cdd1428aab1" />
+<img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/a7f31a93-6de5-4098-8af5-7fa538aea281" />
 
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
