@@ -1,52 +1,60 @@
-# VMAX Live (Android Studio Project)
+# VMAX Live (Android Studio-Projekt)
 
-Records riding mode, speed, power, temperature, and battery level of the VMAX VX2 Pro live as graphs via Bluetooth LE and exports them as CSV files to `Downloads/VMax VX2 Pro/`.
-Requires Android 12 or higher (`minSdk 31`), Kotlin + Jetpack Compose.
+Zeichnet Fahrstufe, Geschwindigkeit, Leistung, Temperatur und Akkustand des VMAX VX2 Pro per
+Bluetooth LE live als Kurven auf und schreibt sie als CSV nach `Downloads/VMax VX2 Pro/`.
+Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
 
-<img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/74403184-7b10-4380-b63d-9f2273446a81" />
+## Bedienung
+* Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
+  Beim Start werden nur `config.ini` und die zuletzt aufgezeichnete CSV (falls vorhanden) geladen und angezeigt.
+* **Starten** fragt bei Bedarf die Bluetooth-Berechtigung ab, liest `config.ini` neu ein, setzt die Anzeige auf 0
+  und sucht den Scooter. **Beenden** schaltet Bluetooth wieder ab (offline).
+* **Pause / Weiter**: haelt die Aufzeichnung an (keine neuen Punkte in Grafik und CSV, Bluetooth bleibt verbunden).
+  Nach "Weiter" geht es in derselben CSV und Grafik weiter; die Pausenzeit zaehlt in der Zeitachse (ETIME) nicht mit,
+  TIME (Uhrzeit) zeigt die Luecke. Bricht die Verbindung waehrend der Pause ab, bleibt die Pause bestehen, und "Weiter"
+  verbindet bei Bedarf neu und setzt fort.
+* **Verbindungsabbruch waehrend der Aufzeichnung** (z. B. Scooter aus, Funkstoerung): die App sucht den Scooter weiter
+  und setzt nach dem Wiederverbinden automatisch in derselben Grafik und CSV fort (wie bei "Pause" zaehlt die Zeit ohne
+  Verbindung nicht in der Zeitachse; TIME zeigt die Luecke). Das gilt, bis "Beenden" gedrueckt wird. Eine neue CSV und
+  die Grafik bei 0 gibt es nur nach "Beenden" und erneutem "Starten".
+* Ausschnitt-Balken unter den Kurven: Griffe ziehen = Grenzen links/rechts, Balken ziehen =
+  gezoomten Ausschnitt entlang der Zeitachse verschieben.
+* Reiter "Datei": beliebige gespeicherte Mess-CSV ansehen. Reiter "Einstellungen": Werte bearbeiten.
 
-## Usage
-- The app starts **offline** (no Bluetooth connection, no permission prompt). On startup, only `config.ini` and the most recently recorded CSV (if available) are loaded and displayed.
-- **Start** requests Bluetooth permission if needed, reloads `config.ini`, resets the display to 0, and scans for the scooter. **Stop** turns Bluetooth off again (offline).
-- **Pause / Resume**: pauses recording (no new points in the graph or CSV; Bluetooth stays connected). After **Resume**, recording continues in the same CSV and graph; paused time does not count toward elapsed time (`ETIME`), while `TIME` (clock time) shows the gap. If the connection drops during a pause, the paused state remains, and **Resume** reconnects if needed and continues.
-- **Connection loss during recording** (e.g., scooter powered off, RF interference): the app keeps scanning for the scooter and automatically resumes in the same graph and CSV upon reconnecting (as with **Pause**, disconnected time does not count toward elapsed time; `TIME` shows the gap). This continues until **Stop** is pressed. A new CSV and a graph reset to 0 only happen after **Stop** followed by **Start**.
-- Range bar below the graphs: drag the handles to adjust left/right bounds, or drag the bar itself to pan the zoomed window along the time axis.
-- **File** tab: view any saved measurement CSV. **Settings** tab: edit configuration values.
+## Sprache / Language
+Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/res/values/strings.xml` (EN) und
+`values-de/strings.xml` (DE). Die Sprache waehlst du unter "Einstellungen" (Knoepfe System / Deutsch / English; wirkt sofort) oder in
+`config.ini` mit `language=auto|de|en` (auto = Systemsprache des Handys). Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter
+`strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
 
-## Language
-The app is bilingual (English = default, German): strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE). You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) or in `config.ini` via `language=auto|de|en` (`auto` = phone system language). To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
+## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Datum>_<Zeit>.csv`)
+UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss,d = mit Zehntelsekunde) ; `SPEED` ;
+`POWER` ; `GEAR` ; `TEMP` ; `BATT`. Eine Zeile alle 500 ms. Das Format richtet sich nach der App-Sprache (beim Start der Aufzeichnung):
+* Deutsch:  Spaltentrenner `;`  Dezimaltrenner `,`  ETIME `01:23,5`
+* Englisch: Spaltentrenner `,`  Dezimaltrenner `.`  ETIME `01:23.5`
+Beim Einlesen (Dateiansicht, letzte Aufzeichnung) werden beide Formate automatisch erkannt.
 
-## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Date>_<Time>.csv`)
-UTF-8 with BOM, columns in this order: `TIME` (`hh:mm:ss`), `ETIME` (`mm:ss.d` / `mm:ss,d` including tenths of a second), `SPEED`, `POWER`, `GEAR`, `TEMP`, `BATT`. One row every 500 ms. Formatting follows the app language when recording starts:
-- German: delimiter `;`, decimal separator `,`, `ETIME` `01:23,5`
-- English: delimiter `,`, decimal separator `.`, `ETIME` `01:23.5`
+## Konfiguration: `Downloads/VMax VX2 Pro/config.ini`
+Wird beim ersten Start mit den Standardwerten angelegt (Format `schluessel=wert`, `#` = Kommentar):
+device_name, device_mac, max_graph_minutes, sample_interval_ms, poll_interval_ms, raw_log, demo_mode,
+csv_folder, poll_hex, language, speed_max_kmh, power_max_w, temp_min_c, temp_max_c.
+Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
+liest und schreibt diese Datei. Am sichersten bearbeitest du sie mit einem Texteditor direkt auf dem Handy
+(Dateien-App > Download > VMax VX2 Pro). Wurde die Datei am PC ersetzt, kann die App sie ggf. nicht mehr
+lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehlen.
 
-When reading files (File tab, last recording), both formats are detected automatically.
+## Bauen
+1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
+2. USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
+3. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
 
-## Configuration: `Downloads/VMax VX2 Pro/config.ini`
-Created on first launch with default values (format `key=value`, `#` = comment):
-`device_name`, `device_mac`, `max_graph_minutes`, `sample_interval_ms`, `poll_interval_ms`, `raw_log`, `demo_mode`, `csv_folder`, `poll_hex`, `language`, `speed_max_kmh`, `power_max_w`, `temp_min_c`, `temp_max_c`.
+## Protokoll / Parser (`ScooterProtocol.kt`)
+Entschluesselt aus dem Log der Original-App (net.vmaxglobal.vmax, Zydtech-Library) und der Analyse
+github.com/Ennar1991/ZydDash: Verbinden, MTU 251, Notifications auf `0000f1f2`/`0000f2f2`, 5x `A5 FF 00 00 00 00 00 5A`
+auf `0000f1f1`, danach alle ~0,5 s `A5 02 FD 5A` (`poll_hex` in config.ini). Der Scooter sendet ~alle 120 ms
+25-Byte-Pakete (`AB ..`, CRC16-MODBUS). Gelesen werden Fahrstufe, Akku %, Geschwindigkeit, Spannung x Strom (= Leistung)
+und Temperatur. Es werden keine Konfigurationsbefehle gesendet. Details siehe Kommentar in der Datei.
+Offen: Bedeutung von Paket 2 und von Byte 15/22; die Fahrstufe wurde nur mit den Rohwerten 0 und 2 beobachtet.
 
-## Installing the APK on Android (12+)
-1. **Uninstall any older version** of **VMAX Live** first to avoid signature conflicts, and **delete the existing `config.ini`** in `Downloads/VMax VX2 Pro/` so it gets recreated cleanly on first launch (your recorded CSV files will remain untouched).
-2. Open the **Releases** page of this repository on your smartphone and download the `.apk` file.
-3. Open the downloaded file via your browser's download notification or the **Files / Downloads** app.
-4. If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
-5. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
-
-## Building
-1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).
-2. Enable **USB debugging** in Developer options; if it is grayed out, disable **Auto blocker** (*Automatische Sperre*) under **Security and privacy**.
-3. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
-
-## Protocol / Parser (`ScooterProtocol.kt`)
-Reverse-engineered from the original app log (`net.vmaxglobal.vmax`, Zydtech library) and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
-Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
-
-## Testing Without a Scooter
-Set `demo_mode=true` in `config.ini` (or toggle it in **Settings**) for simulated values after pressing **Start**.
-
-## Disclaimer
-- **Unofficial Project:** This is an independent, private hobby project and is not affiliated with, endorsed by, or officially supported by VMAX Mobility GmbH or any of its subsidiaries. "VMAX" and "VX2 Pro" are trademarks of their respective owners.
-- **Use at Your Own Risk:** This software is provided "as is", without warranty of any kind. The author assumes no liability for any damage to hardware, software, or data resulting from the use of this app.
-- **Road Safety:** Do not operate or look at your smartphone while riding. Always obey local traffic laws and keep your full attention on the road.
+## Testen ohne Scooter
+`demo_mode=true` in config.ini (oder Schalter in "Einstellungen"): simulierte Werte, nach "Starten".
