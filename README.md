@@ -28,11 +28,10 @@ Created on first launch with default values (format `key=value`, `#` = comment):
 `device_name`, `device_mac`, `max_graph_minutes`, `sample_interval_ms`, `poll_interval_ms`, `raw_log`, `demo_mode`, `csv_folder`, `poll_hex`, `language`, `speed_max_kmh`, `power_max_w`, `temp_min_c`, `temp_max_c`.
 
 ## Installing the APK on Android (12+)
-1. **Uninstall any older version** of **VMAX Live** first to avoid signature conflicts, and **delete the existing `config.ini`** in `Downloads/VMax VX2 Pro/` so it gets recreated cleanly on first launch (your recorded CSV files will remain untouched).
-2. Open the **Releases** page of this repository on your smartphone and download the `.apk` file.
-3. Open the downloaded file via your browser's download notification or the **Files / Downloads** app.
-4. If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
-5. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
+1. Open the **Releases** page of this repository on your smartphone and download the `.apk` file.
+2. Open the downloaded file via your browser's download notification or the **Files / Downloads** app.
+3. If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
+4. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
 
 ## Building
 1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).

@@ -46,11 +46,10 @@ liest und schreibt diese Datei. Am sichersten bearbeitest du sie mit einem Texte
 lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehlen.
 
 ## Installation der APK auf dem Smartphone (ab Android 12)
-1. **Deinstalliere vorher eine eventuell vorhandene ältere Version** von **VMAX Live**, um Signaturkonflikte zu vermeiden, und **lösche die vorhandene `config.ini`** unter `Downloads/VMax VX2 Pro/`, damit sie beim ersten Start sauber neu angelegt wird (deine aufgezeichneten CSV-Dateien bleiben dabei erhalten).
-2. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
-3. Tippe auf die heruntergeladene Datei in der Download-Benachrichtigung des Browsers oder in der App **Eigene Dateien / Downloads**.
-4. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
-5. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
+1. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
+2. Tippe auf die heruntergeladene Datei in der Download-Benachrichtigung des Browsers oder in der App **Eigene Dateien / Downloads**.
+3. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
+4. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
 
 ## Bauen
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
