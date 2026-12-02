@@ -68,7 +68,7 @@ object AppConfig {
 
     /** Zusaetzliche Rohdaten-Datei in Downloads (zum Entschluesseln des Protokolls). */
     var rawLog: Boolean
-        get() = bool("raw_log", true)
+        get() = bool("raw_log", false)
         set(v) = put("raw_log", v)
 
     /** Simulierte Werte ohne Bluetooth (Test). */
@@ -96,13 +96,13 @@ object AppConfig {
         get() = flt("speed_max_kmh", 32f)
         set(v) = put("speed_max_kmh", v.coerceAtLeast(1f))
     var powerMax: Float
-        get() = flt("power_max_w", 1200f)
+        get() = flt("power_max_w", 900f)
         set(v) = put("power_max_w", v.coerceAtLeast(1f))
     var tempMin: Float
-        get() = flt("temp_min_c", 20f)
+        get() = flt("temp_min_c", 0f)
         set(v) = put("temp_min_c", v)
     var tempMax: Float
-        get() = flt("temp_max_c", 100f)
+        get() = flt("temp_max_c", 80f)
         set(v) = put("temp_max_c", v)
 
     private fun n(v: Float): String =
