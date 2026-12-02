@@ -39,7 +39,7 @@ Created on first launch with default values (format `key=value`, `#` = comment):
 3. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
 
 ## Protocol / Parser (`ScooterProtocol.kt`)
-Reverse-engineered from the original app log (`net.vmaxglobal.vmax`, Zydtech library) and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
+Reverse-engineered from the Bluetooth log and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
 Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
 
 ## Testing Without a Scooter

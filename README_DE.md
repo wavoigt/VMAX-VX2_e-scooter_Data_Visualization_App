@@ -57,8 +57,7 @@ lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehl
 3. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
 
 ## Protokoll / Parser (`ScooterProtocol.kt`)
-Entschluesselt aus dem Log der Original-App (net.vmaxglobal.vmax, Zydtech-Library) und der Analyse
-github.com/Ennar1991/ZydDash: Verbinden, MTU 251, Notifications auf `0000f1f2`/`0000f2f2`, 5x `A5 FF 00 00 00 00 00 5A`
+Entschluesselt aus dem Bluetooth log und der Analyse github.com/Ennar1991/ZydDash: Verbinden, MTU 251, Notifications auf `0000f1f2`/`0000f2f2`, 5x `A5 FF 00 00 00 00 00 5A`
 auf `0000f1f1`, danach alle ~0,5 s `A5 02 FD 5A` (`poll_hex` in config.ini). Der Scooter sendet ~alle 120 ms
 25-Byte-Pakete (`AB ..`, CRC16-MODBUS). Gelesen werden Fahrstufe, Akku %, Geschwindigkeit, Spannung x Strom (= Leistung)
 und Temperatur. Es werden keine Konfigurationsbefehle gesendet. Details siehe Kommentar in der Datei.
