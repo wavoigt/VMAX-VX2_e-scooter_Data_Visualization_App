@@ -17,7 +17,7 @@ Requires Android 12 or higher (`minSdk 31`), Kotlin + Jetpack Compose.
 The app is bilingual (English = default, German): strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE). You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) or in `config.ini` via `language=auto|de|en` (`auto` = phone system language). To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Date>_<Time>.csv`)
-UTF-8 with BOM, columns in this order: `TIME` (`hh:mm:ss`), `ETIME` (`mm:ss.d` / `mm:ss,d` including tenths of a second), `SPEED`, `POWER`, `GEAR`, `TEMP`, `BATT`. One row every 500 ms. Formatting follows the app language when recording starts:
+UTF-8 with BOM, columns in this order: `TIME` (`hh:mm:ss`), `ETIME` (`mm:ss.d` / `mm:ss,d` including tenths of a second), `SPEED`, `POWER`, `GEAR`, `TEMP`, `BATT`. Formatting follows the app language when recording starts:
 - German: delimiter `;`, decimal separator `,`, `ETIME` `01:23,5`
 - English: delimiter `,`, decimal separator `.`, `ETIME` `01:23.5`
 
@@ -30,12 +30,12 @@ Created on first launch with default values (format `key=value`, `#` = comment):
 ## Installing the APK on Android (12+)
 1. Open the **Releases** page of this repository on your smartphone and download the `.apk` file.
 2. Open the downloaded file via your browser's download notification or the **Files / Downloads** app.
-3. If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
+3. Phone: If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
 4. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
 
 ## Building
 1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).
-2. Enable **USB debugging** in Developer options; if it is grayed out, disable **Auto blocker** (*Automatische Sperre*) under **Security and privacy**.
+2. Phone: Enable **USB debugging** in Developer options; if it is grayed out, disable **Auto blocker** (*Automatische Sperre*) under **Security and privacy**.
 3. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
 
 ## Protocol / Parser (`ScooterProtocol.kt`)

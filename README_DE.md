@@ -19,8 +19,7 @@ Ab Android 12 (minSdk 31), Kotlin + Jetpack Compose.
   und setzt nach dem Wiederverbinden automatisch in derselben Grafik und CSV fort (wie bei "Pause" zaehlt die Zeit ohne
   Verbindung nicht in der Zeitachse; TIME zeigt die Luecke). Das gilt, bis "Beenden" gedrueckt wird. Eine neue CSV und
   die Grafik bei 0 gibt es nur nach "Beenden" und erneutem "Starten".
-* Ausschnitt-Balken unter den Kurven: Griffe ziehen = Grenzen links/rechts, Balken ziehen =
-  gezoomten Ausschnitt entlang der Zeitachse verschieben.
+* Ausschnitt-Balken unter den Kurven: Griffe ziehen = Grenzen links/rechts, Balken ziehen = gezoomten Ausschnitt entlang der Zeitachse verschieben.
 * Reiter "Datei": beliebige gespeicherte Mess-CSV ansehen. Reiter "Einstellungen": Werte bearbeiten.
 
 ## Sprache / Language
@@ -31,7 +30,7 @@ Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Datum>_<Zeit>.csv`)
 UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss,d = mit Zehntelsekunde) ; `SPEED` ;
-`POWER` ; `GEAR` ; `TEMP` ; `BATT`. Eine Zeile alle 500 ms. Das Format richtet sich nach der App-Sprache (beim Start der Aufzeichnung):
+`POWER` ; `GEAR` ; `TEMP` ; `BATT`. Eine Zeile alle 500 ms (einstellbar). Das Format richtet sich nach der App-Sprache (beim Start der Aufzeichnung):
 * Deutsch:  Spaltentrenner `;`  Dezimaltrenner `,`  ETIME `01:23,5`
 * Englisch: Spaltentrenner `,`  Dezimaltrenner `.`  ETIME `01:23.5`
 Beim Einlesen (Dateiansicht, letzte Aufzeichnung) werden beide Formate automatisch erkannt.
@@ -41,9 +40,7 @@ Wird beim ersten Start mit den Standardwerten angelegt (Format `schluessel=wert`
 device_name, device_mac, max_graph_minutes, sample_interval_ms, poll_interval_ms, raw_log, demo_mode,
 csv_folder, poll_hex, language, speed_max_kmh, power_max_w, temp_min_c, temp_max_c.
 Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
-liest und schreibt diese Datei. Am sichersten bearbeitest du sie mit einem Texteditor direkt auf dem Handy
-(Dateien-App > Download > VMax VX2 Pro). Wurde die Datei am PC ersetzt, kann die App sie ggf. nicht mehr
-lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehlen.
+liest und schreibt diese Datei.
 
 ## Installation der APK auf dem Smartphone (ab Android 12)
 1. Öffne die **Releases**-Seite dieses Repositories auf deinem Smartphone und lade die `.apk`-Datei herunter.
@@ -53,7 +50,7 @@ lesen (Android-Beschraenkung); dann in "Einstellungen" > "Aus Datei laden" waehl
 
 ## Bauen
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
-2. USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
+2. Handy: USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
 3. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
 
 ## Protokoll / Parser (`ScooterProtocol.kt`)
