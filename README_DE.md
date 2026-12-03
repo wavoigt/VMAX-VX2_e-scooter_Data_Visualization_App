@@ -32,7 +32,7 @@ liest und schreibt diese Datei.
 
 ## Sprache / Language
 Die App ist zweisprachig (Englisch = Standard, Deutsch): 
-Die Sprache waehlst du unter "Einstellungen" (Buttons System / Deutsch / English; wirkt sofort) oder in
+Die Sprache waehlst du unter "Einstellungen" (Buttons System / Deutsch / English; wirkt sofort)
 
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
