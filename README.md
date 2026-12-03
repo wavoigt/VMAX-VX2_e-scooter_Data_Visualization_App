@@ -30,7 +30,7 @@ Coded with support of Claude Sonnet 5.5
    The configuration file is read on every app launch and whenever **Start** is tapped, the **Settings** screen reads from and writes to this file.
 
 ## Language
-The app is bilingual (English = default, German): strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE). You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) or in `config.ini` via `language=auto|de|en` (`auto` = phone system language). 
+The app is bilingual (English = default, German): You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) 
 
 ## Usage
 - The app starts **offline** (no Bluetooth connection, no permission prompt). On startup, only `config.ini` and the most recently recorded CSV (if available) are loaded and displayed.
@@ -53,7 +53,7 @@ When reading files (File tab, last recording), both formats are detected automat
 ## Building
 1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).
 2. Phone: Enable **USB debugging** in Developer options; if it is grayed out, disable **Auto blocker** (*Automatische Sperre*) under **Security and privacy**.
-3. To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
+3. Strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE).To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
 4. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
 
 ## Protocol / Parser (`ScooterProtocol.kt`)
