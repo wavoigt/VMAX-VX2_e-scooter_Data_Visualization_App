@@ -31,10 +31,8 @@ Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bilds
 liest und schreibt diese Datei.
 
 ## Sprache / Language
-Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/res/values/strings.xml` (EN) und
-`values-de/strings.xml` (DE). Die Sprache waehlst du unter "Einstellungen" (Knoepfe System / Deutsch / English; wirkt sofort) oder in
-`config.ini` mit `language=auto|de|en` (auto = Systemsprache des Handys). Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter
-`strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
+Die App ist zweisprachig (Englisch = Standard, Deutsch): 
+Die Sprache waehlst du unter "Einstellungen" (Buttons System / Deutsch / English; wirkt sofort) oder in
 
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
@@ -53,7 +51,7 @@ Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/
 * Reiter "Datei": beliebige gespeicherte Mess-CSV ansehen. Reiter "Einstellungen": Werte bearbeiten.
 
 ## Testen ohne Scooter
-"Demo Modus" in "Einstellungen"): simulierte Werte, nach "Starten".
+"Demo Modus" in "Einstellungen": simulierte Werte, nach "Starten".
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Datum>_<Zeit>.csv`)
 UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss,d = mit Zehntelsekunde) ; `SPEED` ;
@@ -65,7 +63,9 @@ Beim Einlesen (Dateiansicht, letzte Aufzeichnung) werden beide Formate automatis
 ## Bauen
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
 2. Handy: USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
-3. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
+3. Texte in `app/src/main/res/values/strings.xml` (EN) und `values-de/strings.xml` (DE).
+Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter `strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
+4. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
 
 ## Protokoll / Parser (`ScooterProtocol.kt`)
 Entschluesselt aus dem Bluetooth log und der Analyse github.com/Ennar1991/ZydDash: Verbinden, MTU 251, Notifications auf `0000f1f2`/`0000f2f2`, 5x `A5 FF 00 00 00 00 00 5A`
