@@ -67,7 +67,8 @@ Reverse-engineered from the Bluetooth log and analysis from `github.com/Ennar199
 Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).\
+Third-party libraries used (AndroidX, Jetpack Compose, Kotlin Coroutines) are licensed under the [Apache 2.0 License](THIRD-PARTY-LICENSES.md).
 
 ## Disclaimer
 - **Unofficial Project:** This is an independent, private hobby project and is not affiliated with, endorsed by, or officially supported by VMAX Mobility GmbH or any of its subsidiaries. "VMAX" and "VX2 Pro" are trademarks of their respective owners.

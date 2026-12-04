@@ -82,7 +82,8 @@ und Temperatur. Es werden keine Konfigurationsbefehle gesendet. Details siehe Ko
 Offen: Bedeutung von Paket 2 und von Byte 15/22; die Fahrstufe wurde nur mit den Rohwerten 0 und 2 beobachtet.
 
 ## Lizenz
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).\
+Verwendete Drittanbieter-Bibliotheken (AndroidX, Jetpack Compose, Kotlin Coroutines) stehen unter der [Apache 2.0 License](THIRD-PARTY-LICENSES.md).
 
 ## Haftungsausschluss (Disclaimer)
 - **Inoffizielles Projekt:** Dies ist ein unabhängiges, privates Hobbyprojekt und steht in keiner Verbindung zur VMAX Mobility GmbH oder deren Tochtergesellschaften und wird von diesen weder unterstützt noch autorisiert. „VMAX“ und „VX2 Pro“ sind Marken der jeweiligen Rechteinhaber.
