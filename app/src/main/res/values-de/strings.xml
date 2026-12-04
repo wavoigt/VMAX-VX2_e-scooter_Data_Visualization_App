@@ -90,7 +90,7 @@
     <string name="viewer_title">Gespeicherte Messung</string>
     <string name="btn_open_csv">CSV-Datei öffnen</string>
     <string name="viewer_loading">Lade …</string>
-    <string name="viewer_hint">Wähle eine Datei „VMAX_VX2_Pro_….csv“ aus dem Ordner Downloads/VMax VX2 Pro.</string>
+    <string name="viewer_hint">Wähle eine Datei „VMAX_VX2_Pro_….csv“ aus dem Datenordner.</string>
     <string name="viewer_summary">%1$s · %2$d Messpunkte · %3$s min</string>
     <string name="viewer_default_name">Datei</string>
     <string name="csv_err_empty">Die Datei ist leer.</string>

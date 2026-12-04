@@ -90,7 +90,7 @@
     <string name="viewer_title">Saved measurement</string>
     <string name="btn_open_csv">Open CSV file</string>
     <string name="viewer_loading">Loading …</string>
-    <string name="viewer_hint">Choose a file “VMAX_VX2_Pro_….csv” from the folder Downloads/VMax VX2 Pro.</string>
+    <string name="viewer_hint">Choose a file “VMAX_VX2_Pro_….csv” from the data folder.</string>
     <string name="viewer_summary">%1$s · %2$d samples · %3$s min</string>
     <string name="viewer_default_name">File</string>
     <string name="csv_err_empty">The file is empty.</string>
