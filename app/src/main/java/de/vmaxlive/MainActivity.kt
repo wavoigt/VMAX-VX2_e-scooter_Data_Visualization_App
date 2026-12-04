@@ -37,6 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import android.provider.DocumentsContract
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -93,11 +96,10 @@ private fun App() {
         granted = btGranted(ctx)
         if (granted) startScooterService(ctx)
     }
-    // App startet OFFLINE: keine Bluetooth-Verbindung und keine Berechtigungsabfrage vor dem Klick auf "Starten".
-    // Beim Start werden nur die Konfigurationsdatei und die zuletzt aufgezeichnete CSV (falls vorhanden) geladen.
-    LaunchedEffect(Unit) {
+    // Laedt config.ini und die zuletzt aufgezeichnete CSV (aus dem gewaehlten Ordner, sonst aus Downloads) und zeigt sie offline an.
+    suspend fun loadStored() {
         val st = SessionRepository.state.value
-        if (st.link != Link.IDLE || st.sessionId != 0 || st.samples.isNotEmpty()) return@LaunchedEffect
+        if (st.link != Link.IDLE || st.sessionId != 0) return
         val langBefore = AppConfig.language
         val (cfgMsg, last) = withContext(Dispatchers.IO) { ConfigFile.load(ctx) to LastRecording.load(ctx) }
         SessionRepository.update { s ->
@@ -114,6 +116,26 @@ private fun App() {
         }
         // config.ini kann eine andere Sprache vorgeben: Activity neu starten
         if (AppConfig.language != langBefore) ctx.findActivity()?.recreate()
+    }
+
+    // Ordnerauswahl: Zugriff dauerhaft sichern (takePersistableUriPermission) und neu laden
+    val scope = rememberCoroutineScope()
+    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            Storage.setTree(ctx, uri)
+            SessionRepository.update { it.copy(cfgRev = it.cfgRev + 1) }
+            scope.launch { loadStored() }
+        }
+    }
+    val pickFolder: () -> Unit = {
+        folderLauncher.launch(
+            DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download/" + AppConfig.csvFolder)
+        )
+    }
+
+    // App startet OFFLINE: keine Bluetooth-Verbindung und keine Berechtigungsabfrage vor dem Klick auf "Starten".
+    LaunchedEffect(Unit) {
+        if (SessionRepository.state.value.samples.isEmpty()) loadStored()
     }
 
     Column(
@@ -143,6 +165,7 @@ private fun App() {
                     onTogglePause = {
                         sendServiceAction(ctx, if (state.paused) ScooterService.ACTION_RESUME else ScooterService.ACTION_PAUSE)
                     },
+                    onPickFolder = pickFolder,
                 )
                 Screen.FILE -> FileViewerScreen()
                 Screen.SETTINGS -> SettingsScreen(onApplied = {
@@ -152,7 +175,7 @@ private fun App() {
                         stopScooterService(ctx)
                         if (granted) startScooterService(ctx)
                     }
-                })
+                }, onPickFolder = pickFolder)
             }
         }
     }

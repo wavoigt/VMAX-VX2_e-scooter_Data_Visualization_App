@@ -18,19 +18,24 @@ Coded with support of Claude Sonnet 5.5
 3. Phone: If prompted, tap **Settings** and enable **Allow from this source** for your browser or file manager, then go back and tap **Install**.
 4. Open **VMAX Live** from your app drawer and allow Bluetooth / nearby devices permissions when pressing **Start** for the first time.
 
-## Configuration: `Downloads/VMax VX2 Pro/config.ini`
+## Configuration
+**Data Folder** (Select Once)\
+On first launch, the Live View displays a prompt with "Select Folder" (also available under "Settings").
+Select, for example, `Download/VMax VX2 Pro` there (using "Create new folder" if needed).\
+CSV files, raw data, and config.ini will then be stored in this folder, and access will persist even after reinstalling the app or switching the signing key (Debug -> signed).
+
 **Before connecting for the first time, you need to configure your e-scooter's controller address:**
 1. Turn on your e-scooter, open the official **VMAX** app, and tap **ReScan** if necessary.
 2. An identifier starting with e.g. `HW...` will appear, along with a 12-character MAC address directly below it.
 3. Note down both lines, completely close the official VMAX app, and open **VMAX Live**.
 4. Go to **Settings**, enter the identifier under **Bluetooth Name**, and enter the 12-character address under **Bluetooth Address**.
 5. Switch off Demo Mode
-6. Tap **Save and reconnect** at the bottom.
-   <br>`config.ini` is created on first launch with default values
+6. Tap **Save and reconnect** at the bottom.\
+   `config.ini` is created on first launch with default values
    The configuration file is read on every app launch and whenever **Start** is tapped, the **Settings** screen reads from and writes to this file.
 
 ## Language
-The app is bilingual (English = default, German): strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE). You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) or in `config.ini` via `language=auto|de|en` (`auto` = phone system language). To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
+The app is bilingual (English = default, German): You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) 
 
 ## Usage
 - The app starts **offline** (no Bluetooth connection, no permission prompt). On startup, only `config.ini` and the most recently recorded CSV (if available) are loaded and displayed.
@@ -41,7 +46,7 @@ The app is bilingual (English = default, German): strings live in `app/src/main/
 - **File** tab: view any saved measurement CSV. **Settings** tab: edit configuration values.
 
 ## Testing Without a Scooter
-Set Demo mode to OFF in **Settings** for simulated values after pressing **Start**.
+Set Demo mode to `ON` in **Settings** for simulated values after pressing **Start**.
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Date>_<Time>.csv`)
 UTF-8 with BOM, columns in this order: `TIME` (`hh:mm:ss`), `ETIME` (`mm:ss.d` / `mm:ss,d` including tenths of a second), `SPEED`, `POWER`, `GEAR`, `TEMP`, `BATT`. Formatting follows the app language when recording starts:
@@ -53,10 +58,11 @@ When reading files (File tab, last recording), both formats are detected automat
 ## Building
 1. Open the project folder in Android Studio (**File > Open**) and wait for Gradle sync to finish (internet connection required).
 2. Phone: Enable **USB debugging** in Developer options; if it is grayed out, disable **Auto blocker** (*Automatische Sperre*) under **Security and privacy**.
-3. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
+3. Strings live in `app/src/main/res/values/strings.xml` (EN) and `values-de/strings.xml` (DE).To add another language, create a new `values-xx` folder with a translated `strings.xml` and update `res/xml/locales_config.xml`.
+4. Connect the phone via USB and click **Run**, or build via **Build > Build APK(s)** (`app/build/outputs/apk/debug/`).
 
 ## Protocol / Parser (`ScooterProtocol.kt`)
-Reverse-engineered from the Bluetooth log and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. No configuration commands are sent. See comments in the source file for details.
+Reverse-engineered from the Bluetooth log and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. **No configuration commands are sent**. See comments in the source file for details.
 Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
 
 ## Disclaimer

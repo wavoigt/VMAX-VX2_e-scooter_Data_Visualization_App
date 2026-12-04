@@ -19,22 +19,26 @@ Programmiert mit Hilfe von Claude Sonnet 5.5
 3. Falls Android nachfragt, tippe auf **Einstellungen**, aktiviere **Aus dieser Quelle zulassen** für den Browser bzw. Dateimanager, gehe zurück und tippe auf **Installieren**.
 4. Starte **VMAX Live** über die App-Übersicht und erlaube beim ersten Antippen von **Starten** die Berechtigung für Bluetooth / Geräte in der Nähe.
 
-## Konfiguration: `Downloads/VMax VX2 Pro/config.ini`
+## Konfiguration
+**Datenordner**\
+Beim ersten Start zeigt die Live-Ansicht einen Hinweis mit "Ordner waehlen" (auch unter "Einstellungen"). Waehle dort
+z. B. `Download/VMax VX2 Pro` (ggf. ueber "Neuen Ordner erstellen").
+CSV, Rohdaten und `config.ini` liegen dann in diesem Ordner, und der Zugriff bleibt auch
+nach Neuinstallation oder Wechsel des Signaturschluessels (Debug -> signiert) erhalten.
+
 **Beim Ersten Start muss die Controlleradresse des e-Scooters eingestellt werden:**
 1. Schalte den e-Scooter ein, öffne die original VMAX App und klicke ggf auf "ReScan". Es erscheint eine Kennung, beginnend mit z.B. "HW..." und darunter eine 12-stellige Adresse.
 2. Notiere die beiden Zeilen, schliesse die VMAX App und öffne die VMAXLive App. 
 3. Gehe zu den Einstellungen und trage bei "Bluetooth Name" die Kennung ein und bei "Bluetooth Adresse" die 12-Stellige Adresse.
 4. Demo Modus ausschalten
-5. Unten "Speichern und neu verbinden"<br>
-Die `config.ini` wird beim ersten Start mit den Standardwerten angelegt<br>
+5. Unten "Speichern und neu verbinden"\
+Die `config.ini` wird beim ersten Start mit den Standardwerten angelegt\
 Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
 liest und schreibt diese Datei.
 
 ## Sprache / Language
-Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/res/values/strings.xml` (EN) und
-`values-de/strings.xml` (DE). Die Sprache waehlst du unter "Einstellungen" (Knoepfe System / Deutsch / English; wirkt sofort) oder in
-`config.ini` mit `language=auto|de|en` (auto = Systemsprache des Handys). Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter
-`strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
+Die App ist zweisprachig (Englisch = Standard, Deutsch): 
+Die Sprache waehlst du unter "Einstellungen" (Buttons System / Deutsch / English; wirkt sofort)
 
 ## Bedienung
 * Die App startet **offline** (keine Bluetooth-Verbindung, keine Berechtigungsabfrage).
@@ -53,7 +57,7 @@ Die App ist zweisprachig (Englisch = Standard, Deutsch): Texte in `app/src/main/
 * Reiter "Datei": beliebige gespeicherte Mess-CSV ansehen. Reiter "Einstellungen": Werte bearbeiten.
 
 ## Testen ohne Scooter
-"Demo Modus" in "Einstellungen"): simulierte Werte, nach "Starten".
+"Demo Modus" in "Einstellungen": simulierte Werte, nach "Starten".
 
 ## CSV (`Downloads/VMax VX2 Pro/VMAX_VX2_Pro_<Datum>_<Zeit>.csv`)
 UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss,d = mit Zehntelsekunde) ; `SPEED` ;
@@ -62,10 +66,12 @@ UTF-8 mit BOM, Spalten in dieser Reihenfolge: `TIME` (hh:mm:ss) ; `ETIME` (mm:ss
 * Englisch: Spaltentrenner `,`  Dezimaltrenner `.`  ETIME `01:23.5`
 Beim Einlesen (Dateiansicht, letzte Aufzeichnung) werden beide Formate automatisch erkannt.
 
-## Bauen
+## Build
 1. Ordner in Android Studio oeffnen (File > Open), Gradle-Sync abwarten (Internet noetig).
 2. Handy: USB Debugging einschalten in den Entwickleroptionen, falls ausgegraut, bei "Sicherheit und Datenschutz" "Automatische Sperre" ausschalten
-3. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
+3. Texte in `app/src/main/res/values/strings.xml` (EN) und `values-de/strings.xml` (DE).\
+Weitere Sprache: neuen Ordner `values-xx` mit uebersetzter `strings.xml` anlegen und `res/xml/locales_config.xml` ergaenzen.
+4. Handy per USB anschliessen und "Run", oder Build > Build APK(s) (`app/build/outputs/apk/debug/`).
 
 ## Protokoll / Parser (`ScooterProtocol.kt`)
 Entschluesselt aus dem Bluetooth log und der Analyse github.com/Ennar1991/ZydDash: Verbinden, MTU 251, Notifications auf `0000f1f2`/`0000f2f2`, 5x `A5 FF 00 00 00 00 00 5A`

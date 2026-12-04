@@ -61,6 +61,11 @@
     <string name="lang_auto">System</string>
     <string name="lang_de">Deutsch</string>
     <string name="lang_en">English</string>
+    <string name="folder_title">Datenordner</string>
+    <string name="folder_current">Gewählt: %1$s</string>
+    <string name="folder_none">Nicht gewählt – Dateien liegen in Downloads/%1$s</string>
+    <string name="btn_choose_folder">Ordner wählen</string>
+    <string name="banner_folder">Wähle einmal den Datenordner (z. B. Downloads/VMax VX2 Pro). Die App behält dann den Zugriff auf ältere Aufzeichnungen und Einstellungen, auch nach einer Neuinstallation oder einem neuen Signaturschlüssel.</string>
     <string name="set_name">Bluetooth-Name</string>
     <string name="set_mac">Bluetooth-Adresse</string>
     <string name="set_max_graph">Max. Grafikzeit (Minuten, 1–180)</string>

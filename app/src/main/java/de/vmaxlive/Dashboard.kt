@@ -104,6 +104,7 @@ fun DashboardScreen(
     onStart: () -> Unit,
     onStop: () -> Unit,
     onTogglePause: () -> Unit,
+    onPickFolder: () -> Unit,
 ) {
     val samples = state.samples
     val (chipText, chipColor) = if (state.paused && state.link != Link.IDLE) (stringResource(R.string.status_pause) to Amber) else when (state.link) {
@@ -135,6 +136,18 @@ fun DashboardScreen(
                     .background(chipColor.copy(alpha = 0.15f))
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             )
+        }
+
+        val ctxFolder = LocalContext.current
+        val needsFolder = remember(state.cfgRev) { Storage.tree(ctxFolder) == null }
+        if (needsFolder) {
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardColor).padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(stringResource(R.string.banner_folder), color = TextColor, fontSize = 12.sp, lineHeight = 16.sp)
+                Button(onClick = onPickFolder) { Text(stringResource(R.string.btn_choose_folder)) }
+            }
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {

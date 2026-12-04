@@ -16,7 +16,8 @@ object ConfigFile {
         val found = MediaFiles.find(ctx, AppConfig.DEFAULT_FOLDER, NAME)
         if (found == null) {
             // Nur einmal anlegen, damit keine Kopien "config (1).ini" entstehen, falls die Datei von einer anderen App ersetzt wurde.
-            if (!AppConfig.configFileCreated) save(ctx)
+            // Im gewaehlten Ordner ist die Suche zuverlaessig: dort fehlende config.ini immer anlegen.
+            if (!AppConfig.configFileCreated || Storage.tree(ctx) != null) save(ctx)
             return ""
         }
         val text = runCatching {

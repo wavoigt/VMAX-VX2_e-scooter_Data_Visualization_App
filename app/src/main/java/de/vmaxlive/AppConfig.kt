@@ -76,6 +76,11 @@ object AppConfig {
         get() = bool("demo_mode", false)
         set(v) = put("demo_mode", v)
 
+    /** Per Ordnerauswahl gewaehlter Datenordner (Baum-URI, mit takePersistableUriPermission gesichert). Leer = keiner. */
+    var treeUri: String
+        get() = str("tree_uri", "")
+        set(v) = put("tree_uri", v)
+
     /** App-Sprache: "auto" (Systemsprache), "de" oder "en". */
     var language: String
         get() = str("language", "auto")

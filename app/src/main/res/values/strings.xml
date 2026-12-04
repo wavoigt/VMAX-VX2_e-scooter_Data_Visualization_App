@@ -61,6 +61,11 @@
     <string name="lang_auto">System</string>
     <string name="lang_de">Deutsch</string>
     <string name="lang_en">English</string>
+    <string name="folder_title">Data folder</string>
+    <string name="folder_current">Selected: %1$s</string>
+    <string name="folder_none">Not selected – files are saved in Downloads/%1$s</string>
+    <string name="btn_choose_folder">Choose folder</string>
+    <string name="banner_folder">Choose the data folder once (e.g. Downloads/VMax VX2 Pro). The app then keeps access to older recordings and settings, even after a reinstall or a new signing key.</string>
     <string name="set_name">Bluetooth name</string>
     <string name="set_mac">Bluetooth address</string>
     <string name="set_max_graph">Max. graph time (minutes, 1–180)</string>
