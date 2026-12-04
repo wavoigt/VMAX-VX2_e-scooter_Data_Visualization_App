@@ -66,6 +66,9 @@ When reading files (File tab, last recording), both formats are detected automat
 Reverse-engineered from the Bluetooth log and analysis from `github.com/Ennar1991/ZydDash`: connect, MTU 251, notifications on `0000f1f2`/`0000f2f2`, send `A5 FF 00 00 00 00 00 5A` five times to `0000f1f1`, then `A5 02 FD 5A` (`poll_hex` in `config.ini`) roughly every 0.5 s. The scooter sends 25-byte packets (`AB ..`, CRC16-MODBUS) roughly every 120 ms. Parsed values are riding mode, battery %, speed, voltage × current (= power), and temperature. **No configuration commands are sent**. See comments in the source file for details.
 Open questions: meaning of packet 2 and bytes 15/22; riding mode has only been observed with raw values `0` and `2`.
 
+## License
+This project is licensed under the [MIT License](LICENSE).
+
 ## Disclaimer
 - **Unofficial Project:** This is an independent, private hobby project and is not affiliated with, endorsed by, or officially supported by VMAX Mobility GmbH or any of its subsidiaries. "VMAX" and "VX2 Pro" are trademarks of their respective owners.
 - **Use at Your Own Risk:** This software is provided "as is", without warranty of any kind. The author assumes no liability for any damage to hardware, software, or data resulting from the use of this app.

@@ -81,6 +81,9 @@ auf `0000f1f1`, danach alle ~0,5 s `A5 02 FD 5A` (`poll_hex` in config.ini). Der
 und Temperatur. Es werden keine Konfigurationsbefehle gesendet. Details siehe Kommentar in der Datei.
 Offen: Bedeutung von Paket 2 und von Byte 15/22; die Fahrstufe wurde nur mit den Rohwerten 0 und 2 beobachtet.
 
+## Lizenz
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+
 ## Haftungsausschluss (Disclaimer)
 - **Inoffizielles Projekt:** Dies ist ein unabhängiges, privates Hobbyprojekt und steht in keiner Verbindung zur VMAX Mobility GmbH oder deren Tochtergesellschaften und wird von diesen weder unterstützt noch autorisiert. „VMAX“ und „VX2 Pro“ sind Marken der jeweiligen Rechteinhaber.
 - **Nutzung auf eigene Gefahr:** Die Software wird „wie besehen“ und ohne jegliche Gewährleistung bereitgestellt. Der Autor übernimmt keine Haftung für Schäden an Hard- oder Software sowie für Datenverluste, die aus der Nutzung dieser App entstehen.
