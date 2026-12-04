@@ -9,6 +9,7 @@ Coded with support of Claude Sonnet 5.5
 
 ## Compatibility
 * Tested on my **VMAX VX2 Pro** — I assume the app works with all VX variants equipped with the **Zydtech/Hobbywing** controller.
+* I am not sure whether this version works with the **VX2 Extreme / VX4 (LT / ST / GT)**.
 * The app will likely **not** work on newer models such as the **New VX2 HUB** or **New VX2 Gear**, as they use a **V-Core** controller.
 > **Note:** Please check the **Configuration** section below before connecting for the first time.
 

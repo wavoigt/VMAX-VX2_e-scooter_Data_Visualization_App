@@ -10,6 +10,7 @@ Programmiert mit Hilfe von Claude Sonnet 5.5
 
 ## Kompatibilität:
 * Getestet auf meinem VMAX VX2 Pro, ich gehe davon aus, dass die App mit allen VX Varianten läuft, die den Zydtech/Hobbywing Controller haben.
+* beim VX2 Extreme / VX4 (LT / ST / GT) bin ich mir nicht sicher, ob diese Version läuft.
 * Die App läuft wahrscheinlich **nicht** auf neueren Modellen wie z.B. dem New VX2 HUB, New VX2 Gear, da diese einen V-Core Controller haben.
 > **Hinweis:**Vor dem 1. Verbinden unten **Konfiguration** beachten
 
