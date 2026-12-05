@@ -56,6 +56,7 @@
     <string name="cfg_comment_2"># File: %1$s/config.ini - read at app start and when tapping Start</string>
 
     <!-- Settings screen -->
+    <string name="settings_hint">Changes are saved automatically when you leave this screen. Connection, interval and raw-file settings take effect at the next start.</string>
     <string name="settings_title">Settings</string>
     <string name="lang_title">Language</string>
     <string name="lang_auto">System</string>
@@ -77,14 +78,7 @@
     <string name="set_temp_max">Temperature max (°C)</string>
     <string name="set_raw_log">Also write raw data file</string>
     <string name="set_demo">Demo mode (simulated values)</string>
-    <string name="btn_save">Save and reconnect</string>
-    <string name="btn_export">Save as file</string>
-    <string name="btn_import">Load from file</string>
-    <string name="export_filename">VMAX_settings.txt</string>
-    <string name="msg_exported">Settings file saved.</string>
-    <string name="msg_export_failed">Saving failed.</string>
     <string name="msg_read_failed">File could not be read.</string>
-    <string name="msg_saved">Saved. The connection is restarted with the new settings.</string>
 
     <!-- File viewer -->
     <string name="viewer_title">Saved measurement</string>

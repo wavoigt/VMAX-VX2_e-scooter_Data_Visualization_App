@@ -1,8 +1,5 @@
 package de.vmaxlive
 
-import androidx.compose.ui.res.stringResource
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,17 +15,23 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import java.util.Locale
 
 private fun fmtNum(v: Float): String =
@@ -36,49 +39,28 @@ private fun fmtNum(v: Float): String =
 
 private fun parse(s: String): Float? = s.trim().replace(',', '.').toFloatOrNull()
 
+/**
+ * Einstellungen. Es gibt keinen Speichern-Knopf: Die Werte werden automatisch gespeichert (AppConfig + config.ini),
+ * sobald der Bildschirm verlassen wird (Reiterwechsel, Zurueck-Taste, App in den Hintergrund, Sprachwechsel).
+ * Aenderungen an Verbindung/Intervallen/Rohdaten gelten ab dem naechsten "Starten"; Skalen gelten sofort.
+ */
 @Composable
 fun SettingsScreen(folderRev: Int, onApplied: () -> Unit, onPickFolder: () -> Unit) {
     val ctx = LocalContext.current
-    var version by remember { mutableStateOf(0) }   // erhoeht sich nach Import -> Felder neu laden
-    var name by remember(version) { mutableStateOf(AppConfig.deviceName) }
-    var mac by remember(version) { mutableStateOf(AppConfig.deviceMac) }
-    var maxMin by remember(version) { mutableStateOf(fmtNum(AppConfig.maxGraphMin)) }
-    var interval by remember(version) { mutableStateOf(AppConfig.sampleIntervalMs.toString()) }
-    var speedMax by remember(version) { mutableStateOf(fmtNum(AppConfig.speedMax)) }
-    var powerMax by remember(version) { mutableStateOf(fmtNum(AppConfig.powerMax)) }
-    var tempMin by remember(version) { mutableStateOf(fmtNum(AppConfig.tempMin)) }
-    var tempMax by remember(version) { mutableStateOf(fmtNum(AppConfig.tempMax)) }
-    var rawLog by remember(version) { mutableStateOf(AppConfig.rawLog) }
-    var demo by remember(version) { mutableStateOf(AppConfig.demoMode) }
-    var msg by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf(AppConfig.deviceName) }
+    var mac by remember { mutableStateOf(AppConfig.deviceMac) }
+    var maxMin by remember { mutableStateOf(fmtNum(AppConfig.maxGraphMin)) }
+    var interval by remember { mutableStateOf(AppConfig.sampleIntervalMs.toString()) }
+    var speedMax by remember { mutableStateOf(fmtNum(AppConfig.speedMax)) }
+    var powerMax by remember { mutableStateOf(fmtNum(AppConfig.powerMax)) }
+    var tempMin by remember { mutableStateOf(fmtNum(AppConfig.tempMin)) }
+    var tempMax by remember { mutableStateOf(fmtNum(AppConfig.tempMax)) }
+    var rawLog by remember { mutableStateOf(AppConfig.rawLog) }
+    var demo by remember { mutableStateOf(AppConfig.demoMode) }
 
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        if (uri != null) {
-            val ok = runCatching {
-                ctx.contentResolver.openOutputStream(uri)?.use { it.write(AppConfig.toText().toByteArray(Charsets.UTF_8)) }
-            }.isSuccess
-            msg = ctx.getString(if (ok) R.string.msg_exported else R.string.msg_export_failed)
-        }
-    }
-    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            val text = runCatching {
-                ctx.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
-            }.getOrNull()
-            if (text == null) {
-                msg = ctx.getString(R.string.msg_read_failed)
-            } else {
-                val langBefore = AppConfig.language
-                msg = AppConfig.applyText(text).first
-                ConfigFile.save(ctx)
-                if (AppConfig.language != langBefore) ctx.findActivity()?.recreate()
-                version++
-                onApplied()
-            }
-        }
-    }
-
+    /** Uebernimmt die Feldwerte; schreibt config.ini nur, wenn sich wirklich etwas geaendert hat. */
     fun save() {
+        val before = AppConfig.toText()
         AppConfig.deviceName = name
         AppConfig.deviceMac = mac
         parse(maxMin)?.let { AppConfig.maxGraphMin = it }
@@ -89,10 +71,22 @@ fun SettingsScreen(folderRev: Int, onApplied: () -> Unit, onPickFolder: () -> Un
         parse(tempMax)?.let { AppConfig.tempMax = it }
         AppConfig.rawLog = rawLog
         AppConfig.demoMode = demo
-        ConfigFile.save(ctx)
-        version++
-        msg = ctx.getString(R.string.msg_saved)
-        onApplied()
+        if (AppConfig.toText() != before) {
+            ConfigFile.save(ctx)
+            onApplied()
+        }
+    }
+
+    // Beim Verlassen des Bildschirms und wenn die App in den Hintergrund geht automatisch speichern
+    val saveNow = rememberUpdatedState({ save() })
+    DisposableEffect(Unit) {
+        val owner = ctx.findActivity() as? LifecycleOwner
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) saveNow.value() }
+        owner?.lifecycle?.addObserver(observer)
+        onDispose {
+            owner?.lifecycle?.removeObserver(observer)
+            saveNow.value()
+        }
     }
 
     val num = KeyboardOptions(keyboardType = KeyboardType.Decimal)
@@ -118,7 +112,7 @@ fun SettingsScreen(folderRev: Int, onApplied: () -> Unit, onPickFolder: () -> Un
                 val selected = AppConfig.language == code
                 val click: () -> Unit = {
                     if (!selected) {
-                        // Sprache sofort anwenden (Activity startet neu; nicht gespeicherte Feldaenderungen gehen dabei verloren)
+                        // Sprache sofort anwenden; die Activity startet neu und die Feldwerte werden dabei automatisch gespeichert
                         AppConfig.language = code
                         ConfigFile.save(ctx)
                         ctx.findActivity()?.recreate()
@@ -151,11 +145,6 @@ fun SettingsScreen(folderRev: Int, onApplied: () -> Unit, onPickFolder: () -> Un
             Switch(checked = demo, onCheckedChange = { demo = it })
         }
 
-        Button(onClick = { save() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(stringResource(R.string.btn_save)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { exportLauncher.launch(ctx.getString(R.string.export_filename)) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.btn_export)) }
-            OutlinedButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.btn_import)) }
-        }
-        if (msg.isNotBlank()) Text(msg, color = MutedColor, fontSize = 12.sp)
+        Text(stringResource(R.string.settings_hint), color = MutedColor, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
     }
 }

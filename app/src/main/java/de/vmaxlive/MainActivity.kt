@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -91,6 +92,16 @@ private fun App() {
     var granted by remember { mutableStateOf(btGranted(ctx)) }
     var screenIdx by rememberSaveable { mutableStateOf(0) }   // bleibt nach Sprachwechsel (Neustart der Activity) erhalten
     val screen = Screen.entries[screenIdx]
+    // Reihenfolge der besuchten Reiter fuer die "Zurueck"-Taste (bleibt nach Sprachwechsel erhalten)
+    var history by rememberSaveable { mutableStateOf<List<Int>>(emptyList()) }
+
+    // "Zurueck": in Datei/Einstellungen zum vorherigen Reiter (zuletzt zur Live-Ansicht); erst in der Live-Ansicht schliesst "Zurueck" die App
+    // (die Aufzeichnung laeuft im Hintergrunddienst weiter; zum Stoppen gibt es "Beenden").
+    BackHandler(enabled = screen != Screen.LIVE) {
+        val prev = history.lastOrNull() ?: Screen.LIVE.ordinal
+        history = history.dropLast(1)
+        screenIdx = prev
+    }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         granted = btGranted(ctx)
@@ -144,7 +155,12 @@ private fun App() {
     ) {
         Row(Modifier.fillMaxWidth()) {
             for (s in Screen.entries) {
-                TextButton(onClick = { screenIdx = s.ordinal }, modifier = Modifier.weight(1f)) {
+                TextButton(onClick = {
+                    if (s.ordinal != screenIdx) {
+                        history = if (s == Screen.LIVE) emptyList() else history + screenIdx
+                        screenIdx = s.ordinal
+                    }
+                }, modifier = Modifier.weight(1f)) {
                     Text(
                         stringResource(s.labelRes),
                         color = if (screen == s) Teal else MutedColor,
@@ -165,14 +181,12 @@ private fun App() {
                     onPickFolder = pickFolder,
                 )
                 Screen.FILE -> FileViewerScreen(folderRev = state.cfgRev)
-                Screen.SETTINGS -> SettingsScreen(folderRev = state.cfgRev, onApplied = {
-                    // Nur wenn gerade verbunden/aktiv: Dienst mit den neuen Einstellungen neu starten (offline bleibt offline).
-                    SessionRepository.update { it.copy(cfgRev = it.cfgRev + 1) }
-                    if (state.link != Link.IDLE) {
-                        stopScooterService(ctx)
-                        if (granted) startScooterService(ctx)
-                    }
-                }, onPickFolder = pickFolder)
+                Screen.SETTINGS -> SettingsScreen(
+                    folderRev = state.cfgRev,
+                    // Skalen usw. sofort uebernehmen; die Verbindung wird nicht neu gestartet (laufende Aufzeichnung bleibt erhalten)
+                    onApplied = { SessionRepository.update { it.copy(cfgRev = it.cfgRev + 1) } },
+                    onPickFolder = pickFolder,
+                )
             }
         }
     }

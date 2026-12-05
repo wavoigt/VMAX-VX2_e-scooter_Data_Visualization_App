@@ -32,10 +32,6 @@ nach Neuinstallation oder Wechsel des Signaturschluessels (Debug -> signiert) er
 2. Notiere die beiden Zeilen, schliesse die VMAX App und öffne die VMAXLive App. 
 3. Gehe zu den Einstellungen und trage bei "Bluetooth Name" die Kennung ein und bei "Bluetooth Adresse" die 12-Stellige Adresse.
 4. Demo Modus ausschalten
-5. Unten "Speichern und neu verbinden"\
-Die `config.ini` wird beim ersten Start mit den Standardwerten angelegt\
-Wird bei jedem App-Start und bei jedem Klick auf "Starten" eingelesen; der Bildschirm "Einstellungen"
-liest und schreibt diese Datei.
 
 ## Sprache / Language
 Die App ist zweisprachig (Englisch = Standard, Deutsch): 

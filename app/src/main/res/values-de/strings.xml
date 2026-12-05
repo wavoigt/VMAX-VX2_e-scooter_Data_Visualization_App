@@ -56,6 +56,7 @@
     <string name="cfg_comment_2"># Datei: %1$s/config.ini - wird beim App-Start und bei Klick auf Starten eingelesen</string>
 
     <!-- Einstellungen -->
+    <string name="settings_hint">Änderungen werden beim Verlassen dieses Bildschirms automatisch gespeichert. Verbindung, Intervalle und Rohdaten-Datei gelten ab dem nächsten Start.</string>
     <string name="settings_title">Einstellungen</string>
     <string name="lang_title">Sprache</string>
     <string name="lang_auto">System</string>
@@ -77,14 +78,7 @@
     <string name="set_temp_max">Temperatur max (°C)</string>
     <string name="set_raw_log">Rohdaten-Datei zusätzlich schreiben</string>
     <string name="set_demo">Demo-Modus (simulierte Werte)</string>
-    <string name="btn_save">Speichern und neu verbinden</string>
-    <string name="btn_export">Als Datei speichern</string>
-    <string name="btn_import">Aus Datei laden</string>
-    <string name="export_filename">VMAX_Einstellungen.txt</string>
-    <string name="msg_exported">Einstellungsdatei gespeichert.</string>
-    <string name="msg_export_failed">Speichern fehlgeschlagen.</string>
     <string name="msg_read_failed">Datei konnte nicht gelesen werden.</string>
-    <string name="msg_saved">Gespeichert. Die Verbindung wird mit den neuen Einstellungen neu gestartet.</string>
 
     <!-- Dateiansicht -->
     <string name="viewer_title">Gespeicherte Messung</string>

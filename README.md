@@ -31,9 +31,6 @@ CSV files, raw data, and config.ini will then be stored in this folder, and acce
 3. Note down both lines, completely close the official VMAX app, and open **VMAX Live**.
 4. Go to **Settings**, enter the identifier under **Bluetooth Name**, and enter the 12-character address under **Bluetooth Address**.
 5. Switch off Demo Mode
-6. Tap **Save and reconnect** at the bottom.\
-   `config.ini` is created on first launch with default values
-   The configuration file is read on every app launch and whenever **Start** is tapped, the **Settings** screen reads from and writes to this file.
 
 ## Language
 The app is bilingual (English = default, German): You can select the language under **Settings** (buttons **System** / **Deutsch** / **English**; takes effect immediately) 
