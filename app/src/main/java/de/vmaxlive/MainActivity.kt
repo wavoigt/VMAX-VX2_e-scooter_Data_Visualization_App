@@ -127,11 +127,8 @@ private fun App() {
             scope.launch { loadStored() }
         }
     }
-    val pickFolder: () -> Unit = {
-        folderLauncher.launch(
-            DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download/" + AppConfig.csvFolder)
-        )
-    }
+    // Der Dialog oeffnet im aktuell gewaehlten Ordner (sonst im Standardordner)
+    val pickFolder: () -> Unit = { folderLauncher.launch(Storage.pickerStart(ctx)) }
 
     // App startet OFFLINE: keine Bluetooth-Verbindung und keine Berechtigungsabfrage vor dem Klick auf "Starten".
     LaunchedEffect(Unit) {
@@ -167,8 +164,8 @@ private fun App() {
                     },
                     onPickFolder = pickFolder,
                 )
-                Screen.FILE -> FileViewerScreen()
-                Screen.SETTINGS -> SettingsScreen(onApplied = {
+                Screen.FILE -> FileViewerScreen(folderRev = state.cfgRev)
+                Screen.SETTINGS -> SettingsScreen(folderRev = state.cfgRev, onApplied = {
                     // Nur wenn gerade verbunden/aktiv: Dienst mit den neuen Einstellungen neu starten (offline bleibt offline).
                     SessionRepository.update { it.copy(cfgRev = it.cfgRev + 1) }
                     if (state.link != Link.IDLE) {

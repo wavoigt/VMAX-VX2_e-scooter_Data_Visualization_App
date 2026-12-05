@@ -112,8 +112,9 @@ object CsvImport {
 
 /** Ansicht einer gespeicherten CSV-Datei mit denselben Kurven wie live. */
 @Composable
-fun FileViewerScreen() {
+fun FileViewerScreen(folderRev: Int) {
     val ctx = LocalContext.current
+    val folderPath = remember(folderRev) { Storage.displayPath(ctx) }
     var name by remember { mutableStateOf<String?>(null) }
     var samples by remember { mutableStateOf<List<Sample>>(emptyList()) }
     var error by remember { mutableStateOf<Int?>(null) }
@@ -157,7 +158,7 @@ fun FileViewerScreen() {
         if (samples.isEmpty()) {
             if (!loading && error == null) {
                 Text(
-                    stringResource(R.string.viewer_hint),
+                    stringResource(R.string.viewer_hint, folderPath),
                     color = MutedColor, fontSize = 12.sp,
                 )
             }

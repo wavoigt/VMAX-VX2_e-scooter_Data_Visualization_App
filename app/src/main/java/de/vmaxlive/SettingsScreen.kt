@@ -37,7 +37,7 @@ private fun fmtNum(v: Float): String =
 private fun parse(s: String): Float? = s.trim().replace(',', '.').toFloatOrNull()
 
 @Composable
-fun SettingsScreen(onApplied: () -> Unit, onPickFolder: () -> Unit) {
+fun SettingsScreen(folderRev: Int, onApplied: () -> Unit, onPickFolder: () -> Unit) {
     val ctx = LocalContext.current
     var version by remember { mutableStateOf(0) }   // erhoeht sich nach Import -> Felder neu laden
     var name by remember(version) { mutableStateOf(AppConfig.deviceName) }
@@ -104,10 +104,10 @@ fun SettingsScreen(onApplied: () -> Unit, onPickFolder: () -> Unit) {
         Text(stringResource(R.string.settings_title), color = TextColor, fontSize = 20.sp, fontWeight = FontWeight.Bold)
 
         Text(stringResource(R.string.folder_title), color = MutedColor, fontSize = 12.sp)
-        val tree = Storage.tree(ctx)
+        val tree = remember(folderRev) { Storage.tree(ctx) }   // folderRev aendert sich nach der Ordnerauswahl -> Anzeige sofort aktuell
         Text(
             if (tree != null) stringResource(R.string.folder_current, Storage.label(tree))
-            else stringResource(R.string.folder_none, AppConfig.csvFolder),
+            else stringResource(R.string.folder_none, remember(folderRev) { Storage.displayPath(ctx) }),
             color = TextColor, fontSize = 13.sp,
         )
         OutlinedButton(onClick = onPickFolder) { Text(stringResource(R.string.btn_choose_folder)) }

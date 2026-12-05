@@ -116,7 +116,7 @@ object AppConfig {
     /** Einstellungen als menschenlesbare Textdatei (Schluessel=Wert). */
     fun toText(): String = listOf(
         tr(R.string.cfg_comment_1),
-        tr(R.string.cfg_comment_2, DEFAULT_FOLDER),
+        tr(R.string.cfg_comment_2, appCtx?.let { Storage.displayPath(it) } ?: DEFAULT_FOLDER),
         "device_name=$deviceName",
         "device_mac=$deviceMac",
         "max_graph_minutes=${n(maxGraphMin)}",

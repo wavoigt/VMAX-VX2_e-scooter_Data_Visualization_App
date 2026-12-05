@@ -12,8 +12,8 @@ android {
         applicationId = "de.vmaxlive"
         minSdk = 31          // Android 12
         targetSdk = 34
-        versionCode = 71
-        versionName = "0.71"
+        versionCode = 72
+        versionName = "0.72"
     }
 
     buildTypes {

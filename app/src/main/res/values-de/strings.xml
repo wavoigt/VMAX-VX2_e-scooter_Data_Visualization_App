@@ -23,7 +23,7 @@
     <string name="btn_stop">Beenden</string>
 
     <!-- Infozeilen -->
-    <string name="info_file">Datei: Downloads/%1$s</string>
+    <string name="info_file">Datei: %1$s/%2$s</string>
     <string name="info_no_values">Verbunden, aber noch keine Messwerte.</string>
     <string name="info_offline">Offline – Bluetooth ist aus. Mit „Starten“ wird der Scooter gesucht und verbunden.</string>
     <string name="info_paused_disconnected">Pause – Verbindung getrennt. Mit „Weiter“ wird neu verbunden und in derselben Grafik/CSV fortgesetzt.</string>
@@ -53,7 +53,7 @@
     <string name="cfg_file_unreadable">config.ini konnte nicht gelesen werden.</string>
     <string name="cfg_file_warn">config.ini: %1$s</string>
     <string name="cfg_comment_1"># VMAX Live - Einstellungen (Schlüssel=Wert, Zeilen mit # werden ignoriert)</string>
-    <string name="cfg_comment_2"># Datei: Downloads/%1$s/config.ini - wird beim App-Start und bei Klick auf Starten eingelesen</string>
+    <string name="cfg_comment_2"># Datei: %1$s/config.ini - wird beim App-Start und bei Klick auf Starten eingelesen</string>
 
     <!-- Einstellungen -->
     <string name="settings_title">Einstellungen</string>
@@ -63,9 +63,9 @@
     <string name="lang_en">English</string>
     <string name="folder_title">Datenordner</string>
     <string name="folder_current">Gewählt: %1$s</string>
-    <string name="folder_none">Nicht gewählt – Dateien liegen in Downloads/%1$s</string>
+    <string name="folder_none">Nicht gewählt – Dateien liegen in %1$s</string>
     <string name="btn_choose_folder">Ordner wählen</string>
-    <string name="banner_folder">Wähle einmal den Datenordner (z. B. Downloads/VMax VX2 Pro). Die App behält dann den Zugriff auf ältere Aufzeichnungen und Einstellungen, auch nach einer Neuinstallation oder einem neuen Signaturschlüssel.</string>
+    <string name="banner_folder">Wähle einmal den Datenordner (z. B. %1$s). Die App behält dann den Zugriff auf ältere Aufzeichnungen und Einstellungen, auch nach einer Neuinstallation oder einem neuen Signaturschlüssel.</string>
     <string name="set_name">Bluetooth-Name</string>
     <string name="set_mac">Bluetooth-Adresse</string>
     <string name="set_max_graph">Max. Grafikzeit (Minuten, 1–180)</string>
@@ -90,7 +90,7 @@
     <string name="viewer_title">Gespeicherte Messung</string>
     <string name="btn_open_csv">CSV-Datei öffnen</string>
     <string name="viewer_loading">Lade …</string>
-    <string name="viewer_hint">Wähle eine Datei „VMAX_VX2_Pro_….csv“ aus dem Datenordner.</string>
+    <string name="viewer_hint">Wähle eine Datei „VMAX_VX2_Pro_….csv“ aus dem Ordner %1$s.</string>
     <string name="viewer_summary">%1$s · %2$d Messpunkte · %3$s min</string>
     <string name="viewer_default_name">Datei</string>
     <string name="csv_err_empty">Die Datei ist leer.</string>

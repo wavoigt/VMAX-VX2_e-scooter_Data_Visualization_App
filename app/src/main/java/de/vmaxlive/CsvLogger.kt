@@ -46,6 +46,21 @@ object Storage {
     /** Lesbare Bezeichnung des Ordners, z. B. "primary:Download/VMax VX2 Pro". */
     fun label(tree: Uri): String = Uri.decode(DocumentsContract.getTreeDocumentId(tree))
 
+    /** Pfad des aktuellen Datenordners zur Anzeige, z. B. "Download/VMax VX2 Pro" (gewaehlter Ordner, sonst Standardordner). */
+    fun displayPath(ctx: Context): String {
+        val t = tree(ctx) ?: return Environment.DIRECTORY_DOWNLOADS + "/" + AppConfig.csvFolder
+        val l = label(t)
+        val after = l.substringAfter(':', "")
+        return if (after.isEmpty()) l else after
+    }
+
+    /** Startordner fuer den Dialog "Ordner waehlen": der aktuell gewaehlte Ordner, sonst der Standardordner. */
+    fun pickerStart(ctx: Context): Uri {
+        val t = tree(ctx)
+        return if (t != null) DocumentsContract.buildDocumentUriUsingTree(t, DocumentsContract.getTreeDocumentId(t))
+        else DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:" + Environment.DIRECTORY_DOWNLOADS + "/" + AppConfig.csvFolder)
+    }
+
     /** Alle Dateien im gewaehlten Ordner: (Dokument-URI, Name). */
     fun children(ctx: Context, tree: Uri): List<Pair<Uri, String>> {
         val parentId = DocumentsContract.getTreeDocumentId(tree)

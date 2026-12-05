@@ -140,12 +140,13 @@ fun DashboardScreen(
 
         val ctxFolder = LocalContext.current
         val needsFolder = remember(state.cfgRev) { Storage.tree(ctxFolder) == null }
+        val folderPath = remember(state.cfgRev) { Storage.displayPath(ctxFolder) }
         if (needsFolder) {
             Column(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardColor).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(stringResource(R.string.banner_folder), color = TextColor, fontSize = 12.sp, lineHeight = 16.sp)
+                Text(stringResource(R.string.banner_folder, folderPath), color = TextColor, fontSize = 12.sp, lineHeight = 16.sp)
                 Button(onClick = onPickFolder) { Text(stringResource(R.string.btn_choose_folder)) }
             }
         }
@@ -164,7 +165,7 @@ fun DashboardScreen(
         ChartsPanel(samples, state.sessionId, AppConfig.maxWindowSec.toFloat(), followLive = true)
 
         val csvName = state.csvName
-        val sFile = if (csvName != null) stringResource(R.string.info_file, csvName) else null
+        val sFile = if (csvName != null) stringResource(R.string.info_file, folderPath, csvName) else null
         val sNoValues = stringResource(R.string.info_no_values)
         val sOffline = stringResource(R.string.info_offline)
         val sPausedLost = stringResource(R.string.info_paused_disconnected)
