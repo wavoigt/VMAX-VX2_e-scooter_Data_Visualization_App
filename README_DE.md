@@ -7,6 +7,8 @@ Ab Android 12 (minSdk 31).
 Programmiert mit Hilfe von Claude Sonnet 5.5
 
 <img width="200" height="385" alt="VMAX Live Screenshot200" src="https://github.com/user-attachments/assets/a7f31a93-6de5-4098-8af5-7fa538aea281" />
+<img width="200" height="385" alt="VMAX Live Screenshot200-2" src="https://github.com/user-attachments/assets/9c56e888-6f4f-4256-9d34-6623bcd40a01" />
+<img width="200" height="385" alt="VMAX Live Screenshot200-3" src="https://github.com/user-attachments/assets/815e30c2-d2f6-43e5-beed-35c6d0361d3d" />
 
 ## Kompatibilität:
 * Getestet auf meinem VMAX VX2 Pro, ich gehe davon aus, dass die App mit allen VX Varianten läuft, die den Zydtech/Hobbywing Controller haben.
