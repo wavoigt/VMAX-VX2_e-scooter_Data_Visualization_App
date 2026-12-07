@@ -11,7 +11,7 @@ Programmiert mit Hilfe von Claude Sonnet 5.5
 <img width="200" height="385" alt="VMAX Live Screenshot200-3" src="https://github.com/user-attachments/assets/815e30c2-d2f6-43e5-beed-35c6d0361d3d" />
 
 ## Kompatibilität:
-* Getestet auf meinem VMAX VX2 Pro, ich gehe davon aus, dass die App mit allen VX Varianten läuft, die den Zydtech/Hobbywing Controller haben.
+* Getestet auf meinem **VMAX VX2 Pro**, ich gehe davon aus, dass die App mit allen VX Varianten läuft, die den Zydtech/Hobbywing Controller haben.
 * beim VX2 Extreme / VX4 (LT / ST / GT) bin ich mir nicht sicher, ob diese Version läuft.
 * Die App läuft wahrscheinlich **nicht** auf neueren Modellen wie z.B. dem New VX2 HUB, New VX2 Gear, da diese einen V-Core Controller haben.
 > **Hinweis:**Vor dem 1. Verbinden unten **Konfiguration** beachten
@@ -30,7 +30,7 @@ CSV, Rohdaten und `config.ini` liegen dann in diesem Ordner, und der Zugriff ble
 nach Neuinstallation oder Wechsel des Signaturschluessels (Debug -> signiert) erhalten.
 
 **Beim Ersten Start muss die Controlleradresse des e-Scooters eingestellt werden:**
-1. Schalte den e-Scooter ein, öffne die original VMAX App und klicke ggf auf "ReScan". Es erscheint eine Kennung, beginnend mit z.B. "HW..." und darunter eine 12-stellige Adresse.
+1. Schalte den e-Scooter ein, öffne die original **VMAX connect** App und klicke ggf auf "ReScan". Es erscheint eine Kennung, beginnend mit z.B. "HW..." und darunter eine 12-stellige Adresse.
 2. Notiere die beiden Zeilen, schliesse die VMAX App und öffne die VMAXLive App. 
 3. Gehe zu den Einstellungen und trage bei "Bluetooth Name" die Kennung ein und bei "Bluetooth Adresse" die 12-Stellige Adresse.
 4. Demo Modus ausschalten
