@@ -28,7 +28,7 @@ Select, for example, `Download/VMax VX2 Pro` there (using "Create new folder" if
 CSV files, raw data, and config.ini will then be stored in this folder, and access will persist even after reinstalling the app or switching the signing key (Debug -> signed).
 
 **Before connecting for the first time, you need to configure your e-scooter's controller address:**
-1. Turn on your e-scooter, open the official **VMAX** app, and tap **ReScan** if necessary.
+1. Turn on your e-scooter, open the official **VMAX connect** app, and tap **ReScan** if necessary.
 2. An identifier starting with e.g. `HW...` will appear, along with a 12-character MAC address directly below it.
 3. Note down both lines, completely close the official VMAX app, and open **VMAX Live**.
 4. Go to **Settings**, enter the identifier under **Bluetooth Name**, and enter the 12-character address under **Bluetooth Address**.
